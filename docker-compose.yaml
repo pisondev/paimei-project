@@ -20,7 +20,7 @@ services:
     # pernah dibutuhkan. Sebelumnya `5435:5432` mengikat ke 0.0.0.0 alias terbuka ke seluruh
     # internet — dan port yang dipublikasikan Docker MENEMBUS ufw, jadi firewall tidak
     # melindunginya. Kalau suatu saat perlu akses dari luar container, pakai SSH tunnel:
-    #   ssh -L 5435:localhost:5435 vps-hestia
+    #   ssh -L 5435:localhost:5435 vps-jagoan
     # setelah menambahkan `127.0.0.1:5435:5432` di sini, bukan `5435:5432`.
     volumes:
       - ./db-data:/var/lib/postgresql/data
@@ -36,10 +36,10 @@ services:
     container_name: paimei-api-container
     restart: unless-stopped
     # 127.0.0.1 WAJIB. Tanpa prefix ini Docker mengikat ke 0.0.0.0 dan port langsung
-    # terjangkau dari internet, menembus ufw. Trafik publik masuk lewat nginx Hestia
+    # terjangkau dari internet, menembus ufw. Trafik publik masuk lewat Cloudflare Tunnel dan nginx server
     # (api-paimei.tierratie.com) yang mem-proxy ke port loopback ini.
     # Port 3006 sudah diambil tierratie-grafana selagi paimei mati empat bulan, jadi
-    # paimei-api pindah ke 3016. Nilai ini harus sama dengan proxy_pass di nginx Hestia
+    # paimei-api pindah ke 3016. Nilai ini harus sama dengan proxy_pass di `/etc/nginx/conf.d/20-apps.conf` server
     # untuk api-paimei.tierratie.com.
     ports:
       - "127.0.0.1:3016:3000"
